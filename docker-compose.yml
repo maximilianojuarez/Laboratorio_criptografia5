@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  s1:
+    build:
+      context: ./c4_s1
+      dockerfile: Dockerfile
+    container_name: s1
+    hostname: s1
+    networks:
+      - ssh_network
+    ports:
+      - "2222:22"
+    stdin_open: true
+    tty: true
+
+  c1:
+    build:
+      context: ./c1
+      dockerfile: Dockerfile
+    container_name: c1
+    hostname: c1
+    networks:
+      - ssh_network
+    depends_on:
+      - s1
+    stdin_open: true
+    tty: true
+
+  c2:
+    build:
+      context: ./c2
+      dockerfile: Dockerfile
+    container_name: c2
+    hostname: c2
+    networks:
+      - ssh_network
+    depends_on:
+      - s1
+    stdin_open: true
+    tty: true
+
+  c3:
+    build:
+      context: ./c3
+      dockerfile: Dockerfile
+    container_name: c3
+    hostname: c3
+    networks:
+      - ssh_network
+    depends_on:
+      - s1
+    stdin_open: true
+    tty: true
+
+  c4:
+    build:
+      context: ./c4_s1
+      dockerfile: Dockerfile
+    container_name: c4
+    hostname: c4
+    networks:
+      - ssh_network
+    depends_on:
+      - s1
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+networks:
+  ssh_network:
+    driver: bridge
